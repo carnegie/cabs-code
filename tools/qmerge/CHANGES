@@ -1,0 +1,93 @@
+==============================================================================
+2008/06/25  1.4.43 (2008.177)	Doug Neuhauser
+	Add "-i rate" option.  
+	Allow duration_val of 0 to generate filename from template.
+==============================================================================
+2007/06/12  1.4.42 (2007.168)	Doug Neuhauser
+	Fix detection of blockette 1000 in arch-independent fashion.
+	Fix merge_blockettes, cleanup code with lint.
+==============================================================================
+2007/04/06  1.4.41 (2007.096)	Doug Neuhauser
+	Fix append_to_output to recreate out-cur_hdr and out->sum_hdr
+	after closing a duration file.
+==============================================================================
+2007/03/07  1.4.40 (2007.066)	Doug Neuhauser
+	Fix rate comparison in process_utils.c/same_type_data_stream().
+==============================================================================
+2006/12/20  1.4.39 (2006.354)	Doug Neuhauser
+	Fix error in help output for -s option.
+==============================================================================
+2005/11/17  1.4.38 (2005.321)	Doug Neuhauser
+	Fix process_blockk to properly discard record when all samples have been trimmed.
+	Fix trim_data debug code to detech when all samples have been trimmed.
+==============================================================================
+2005/10/16  1.4.37 (2005.289)	Doug Neuhauser
+	Fix process_block to detect when all samples have been trimmed from input record.
+==============================================================================
+2005/09/05  1.4.36 (2005.248)	Doug Neuhauser
+	Specifying a  blksize of 0 will use the blksize of the first used MiniSEED record.
+==============================================================================
+2005/06/29  1.4.35 (2005.180)	Doug Neuhauser
+	Default wordorder to big endian.
+	Do not allow little endian data (violates DDL for currently defined datatypes).
+	Preserve input record_type unless explicitly set by program.
+==============================================================================
+2005/03/28  1.4.34  (2005.087)	Doug Neuhauser
+	Add "-l char" option to specify filename delimiter for optional offset and len.
+==============================================================================
+2004/04/07  1.4.33  (2004.098)	Doug Neuhauser
+Fix trim_data() and intersect_duration() to properly use blockette 100 
+precise sample rate.  
+Requires qlib2 version 1.31.
+Files modified:
+	trim_data.c, duration.c
+==============================================================================
+2004/02/04  1.4.32  (2004.035)	Doug Neuhauser
+Properly handle blockette 100 with precise sample rate.
+Misc cleanup in qio.
+	process_block.c, process_utils.c, trim_data.c, qio.c, st_info.h
+==============================================================================
+2003/08/08  1.4.31  (2003.220)	Doug Neuhauser
+Properly handle blockette 100 with precise sample rate.
+Cleanup unused variable in st_info.h.
+Files modified:
+	process_block.c, process_utils.c, trim_data.c, get_block_info.c
+	qio.c, st_info.h
+==============================================================================
+2003/08/08  1.4.31  (2003.220)	Doug Neuhauser
+1.  Allow channel index of SEED telemetry files with no data records.
+2.  Print header info for telemetry files even if no data.
+3.  Print content listing for telemetry files even if no data.
+4.  Change default token string for blank location from "__" to "--" 
+in channel and header output to be IRIS compatible.
+Implemented by #define PRINTABLE_BLANK_LOCATION that can be overridden
+by command-line define.
+Files modified:
+	get_stream_info.c, params.h
+==============================================================================
+2003/07/29  1.4.30  (2003.210)	Doug Neuhauser
+Added error handling for qlib2 with no exit.  
+Files modified:
+	get_block_info.c, get_stream_info.c
+==============================================================================
+2003/06/27  1.4.29  (2003.178)	Doug Neuhauser
+Added -d 2048 option to output ascii with only one header per
+contiguous timeseries.  Files modified:
+	process_utils.c
+	process_block.c
+	qio.c
+	st_info.h
+==============================================================================
+1999/05/24
+All informational messages now display channel information in the format
+	station.network.channel.location
+
+The output from the -H option is now:
+	station.network.channel.location blksize startime to endtime
+
+The output from the -c option is now:
+	station channel network location blksize
+where a blank network or location field is displayed as '__'.
+Note that the component order is DIFFERENT than all other displays,
+but this order is preserved for backwards compatability reasons.
+==============================================================================

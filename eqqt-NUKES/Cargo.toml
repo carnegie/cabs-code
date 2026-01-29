@@ -1,0 +1,13 @@
+[package]
+name = "eqqt"
+version = "0.2.0"
+authors = ["Steven Golden <sgolden@carnegiescience.edu>"]
+publish = false
+edition = "2024"
+
+[dependencies]
+csv = "1"
+serde = { version = "1", features = ["derive"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+pico-args = "^0.5"

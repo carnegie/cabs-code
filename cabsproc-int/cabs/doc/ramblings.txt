@@ -1,0 +1,64 @@
+Basic Recording Parameters
+--------------------------
+
+The tape recording system used AM recording with an ac bias. Initialially, also FM recording was considered, which would have offered unlimited low frequency capability. However, at very low tape speeds, FM recording technology available at the time offered insufficient dynamic range at the high frequency end of the envisioned recording spectrum, so that this option was considered not feasible.
+
+The available bandwidth for AM recording is limited on the high end simply by the tape speed, while on the low end it is limited by the length of the replay head.
+
+If the wavelength of the signal on tape is longer than the replay head gap length, the replay output drops.
+
+Another problem with very long period AM recordings is a hightened possibility of crosstalk between adjacent tracks. To combat this, the chosen recording format separates long period tracks by interleaving them with short period or time code tracks.
+
+
+
+NB: Tape bias -- not needed when considering replay.
+
+
+
+
+
+Calibration
+-----------
+
+Each seismometer has an extra coil in the magnetic field, which can be driven by a 4-second oscillator. The oscillator amplitude could be chosen at 4, 80, or 1600 um equivalent ground displacement. A full calibration sequence would involve switching on the oscillator signal at each of these three levels with short gaps without calibration signal inbetween. This sequence would be repeated for each of the three seismometer components, only one at a time.
+
+The first, 4 µm equivalent amplitude calibration signal should reproduce as a perfect sine wave on all affected tape tracks; there should be no saturation even on the highest gain channels.
+The second, 80 µm equivalent amplitude calibration signal will saturate the most sensitive displacement and velocity channels (LPH and SPH), but should still reproduce nicely on all other sensitivity levels (LPM, LPL, and SPM).
+
+The third, 1600 µm equivalent amplitude calibration signal will saturate all channels, even the lowest sensitivity ones. Its purpose was to drive the mass far enough that its movement was easily observable through a window in the seismometer casing; a graticule in that window allowed measurement of the actual mass displacement when driven by this calibration signal. The measured value was recorded every time a calibration sequence was performed.
+
+When the final, high amplitude calibration signal was shut off, the mass would perform one or two clearly visible free oscillations before settling back into normal operation mode. The free oscillation period would be recorded as well as pert of the calibration procedure, and is also clearly visible on the tape recordings. However, according to Selwyn, reproducability of free period measurements from the calibration tape recordings tended to be unsatisfactory and hence considered unreliable.
+
+
+Frequency Band
+--------------
+
+What is the longest period we might care about? (Important for DC-blocking filter before
+interpolator, and perhaps for some other considerations as well...)
+
+The DTM broadband seismograph was designed to provide good data in a frequency range from
+30 seconds to 30 Hertz. In actual use, it was determined that the seismograph did not
+only meet this design goal, but exceeded it: At the low frequency end, earth periods of
+as much as 100 seconds were observed through its tape recordings, and it seems reasonable
+to assume that modern analysis methods may be able to extract even slightly longer period
+signals.
+
+During early use, it was discovered that the recorded signals allowed
+observation of earth periods of as much as 100 seconds. Although it is conceivable, that
+with modern analysis methods useful signal content at even longer periods may be
+extractable, the rapid falloff of the instrument response at these long periods means that
+the signal-to-noise ratio will ultimately approach a value much smaller than one even for
+the largest excitations. With this in mind, it seems reasonable to assign a lower cutoff
+period at, say around 200 seconds, beyond which no significant information content may
+be expected to reside in the signal.
+
+// TODO integration
+// Use a decent integrator (Simpson rule instead of rectangle or trapeze integrator?)
+// Use a highpass filter to block out any DC offset that would lead to drift
+// in the itegration stage... Seed that filter with a mean value over the start
+// of a time-series, perhaps also allowing it a little pre-filtering to settle
+// in...?
+
+// Useful signal content was observed down to about 100 seconds; at periods
+// significantly longer than that (say, 200 seconds and longer), it is extremely
+// unlikely that there is any useful information in the signal.

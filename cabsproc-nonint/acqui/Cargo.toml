@@ -1,0 +1,10 @@
+[package]
+name = "acqui"
+description = "Fork of old AcquiTools library version maintained as part of CABS source tree."
+version.workspace = true
+authors.workspace = true
+publish.workspace = true
+edition.workspace = true
+
+[dependencies]
+num-complex.workspace = true

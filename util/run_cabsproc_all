@@ -1,0 +1,20 @@
+#! /bin/bash
+
+if [[ -z "${CABS_CODE}" ]]; then
+    echo "Environment variable CABS_CODE must be set"
+    exit 1
+fi
+
+cabsproc="$CABS_CODE/cabsproc-int/target/release/cabsproc"
+
+for d in ???_*; do
+  echo "$d"
+  ( cd "$d"
+
+    cmd="$cabsproc -s all"
+    echo "$cmd"
+    $cmd > cabsproc.out 2>&1
+  )
+done
+
+echo "run_cabsproc_none.sh done."

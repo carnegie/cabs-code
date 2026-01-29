@@ -1,0 +1,17 @@
+#! /bin/bash
+
+for d in ???_*; do
+    echo "Cleaning $d ..."
+    rm $d/cabsproc.out
+    rm $d/effective_rate.dat
+    rm $d/flank_picks.log
+    rm $d/input.log
+    rm $d/log_spans
+    rm $d/minute_picks.log
+    rm $d/phase.log
+    rm $d/pulse_picks.log
+    rm $d/rawspans.csv
+    rm -r $d/output
+done
+rm nohup.out
+

@@ -1,0 +1,32 @@
+#!/bin/bash
+
+parameter="config"
+station_code=$(awk -F '"' '/^\s*station_code\s*=/ {print $2}' $parameter)
+echo "Station code: \"$station_code\""
+
+eq_dir="make_sac_output"
+
+#CABS_CATALOG
+catalog="quakes.1965-2003.m4.5.csv"
+
+cabs_shared="/home/shared/1965.CABS"
+catalog_path="$cabs_shared/eq-catalogs/$catalog"
+
+#CABS_CODE/eqqt
+eqqt="eqqt"
+#eqqt="/home/shared/1965.CABS/code/eqqt-20250731/target/release/eqqt"
+
+# TODO
+calibration="" # FIXME check if calibration file exists
+
+mkdir "$eq_dir"
+( cd "$eq_dir"
+
+  cmd="$eqqt $station_code ../rawspans.csv $catalog_path $calibration"
+  echo "$cmd"
+  eval "$cmd"
+
+  echo "Running make_sac.sh"
+  ./make_sac.sh
+)
+

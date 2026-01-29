@@ -1,0 +1,30 @@
+#! /bin/bash
+
+stn="$1"
+
+# get current folder's tape name:
+d=`pwd`
+d=`basename "$d"`
+
+  echo "$stn $d"
+  extracted="../../../extracted/$stn/$d"
+  parameter="../../../parameter/$stn/$d"
+
+    ln -sf "$extracted/channel-01.u16.gz" "channel-01.u16.gz"
+    ln -sf "$extracted/channel-02.u16.gz" "channel-02.u16.gz"
+    ln -sf "$extracted/channel-03.u16.gz" "channel-03.u16.gz"
+    ln -sf "$extracted/channel-04.u16.gz" "channel-04.u16.gz"
+    ln -sf "$extracted/channel-05.u16.gz" "channel-05.u16.gz"
+    ln -sf "$extracted/channel-06.u16.gz" "channel-06.u16.gz"
+    ln -sf "$extracted/channel-07.u16.gz" "channel-07.u16.gz"
+    ln -sf "$extracted/channel-08.u16.gz" "channel-08.u16.gz"
+    ln -sf "$extracted/channel-09.u16.gz" "channel-09.u16.gz"
+    ln -sf "$extracted/channel-10.u16.gz" "channel-10.u16.gz"
+    ln -sf "$extracted/channel-11.u16.gz" "channel-11.u16.gz"
+    ln -sf "$extracted/channel-12.u16.gz" "channel-12.u16.gz"
+    ln -sf "$extracted/channel-13.u16.gz" "channel-13.u16.gz"
+    ln -sf "$extracted/channel-14.u16.gz" "channel-14.u16.gz"
+    ln -sf "$extracted/channel-15.u16.gz" "channel-15.u16.gz"
+    ln -sf "$extracted/channel-16.u16.gz" "channel-16.u16.gz"
+    ln -sf "$parameter.toml" "config"
+

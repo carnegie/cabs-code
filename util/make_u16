@@ -1,0 +1,57 @@
+#! /bin/bash
+
+sta="$1"
+log="make-u16.log"
+
+run_h5dump () {
+    local input="$1"
+    local cno="$2"
+    local name="$3"
+    echo "Converting channel $cno: $name"
+
+    local chn="/measurements/00000001/channels/$cno/blocks/00000001/raw"
+    local output="channel-$name.u16"
+    local cmd="h5dump -d $chn $len -b LE -o $output '$input'"
+
+    echo "==== make-u16.sh output ====" >> $log
+    echo "" >> $log
+    echo "$cmd" >> $log
+    eval "$cmd" >> $log 2>&1
+
+    local cmd2="gzip -9 $output"
+    echo "$cmd2"
+    eval "$cmd2" >> $log 2>&1
+}
+
+
+for d in ???_*; do
+  parameter="../../parameter/$sta/$d.toml"
+  echo "$d"
+  echo "    parameter: $parameter"
+  digitized=$(awk -F '"' '/^raw_data\s*=/ {print $2}' $parameter)
+  echo "    digitized: $digitized"
+  input="../../digitized/$digitized"
+  echo "    input: $input"
+
+  ( cd $d
+    echo "" > $log
+    run_h5dump ../$input "00000001" "01"
+    run_h5dump ../$input "00000002" "02"
+    run_h5dump ../$input "00000003" "03"
+    run_h5dump ../$input "00000004" "04"
+    run_h5dump ../$input "00000005" "05"
+    run_h5dump ../$input "00000006" "06"
+    run_h5dump ../$input "00000007" "07"
+    run_h5dump ../$input "00000008" "08"
+    run_h5dump ../$input "00000009" "09"
+    run_h5dump ../$input "00000010" "10"
+    run_h5dump ../$input "00000011" "11"
+    run_h5dump ../$input "00000012" "12"
+    run_h5dump ../$input "00000013" "13"
+    run_h5dump ../$input "00000014" "14"
+    run_h5dump ../$input "00000015" "15"
+    run_h5dump ../$input "00000016" "16"
+  )
+done
+
+echo "make-u16.sh done."

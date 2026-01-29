@@ -1,0 +1,30 @@
+#!/bin/bash
+
+parameter="config"
+station_code=$(awk -F '"' '/^\s*station_code\s*=/ {print $2}' $parameter)
+echo "Station code: \"$station_code\""
+
+eq_dir="make_even_more_sac_output"
+
+catalog="quakes.1985-1987.m4.2.csv"
+
+cabs_shared="/home/shared/1965.CABS"
+catalog_path="$cabs_shared/eq-catalogs/$catalog"
+
+#eqqt="eqqt"
+eqqt="/home/shared/1965.CABS/code/eqqt-20250820/target/release/eqqt"
+
+#TODO
+calibration=""
+
+mkdir "$eq_dir"
+( cd "$eq_dir"
+
+  cmd="$eqqt $station_code ../rawspans.csv $catalog_path $calibration"
+  echo "$cmd"
+  eval "$cmd"
+
+  #echo "Running make_sac.sh"
+  #./make_sac.sh
+)
+
